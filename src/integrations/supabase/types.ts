@@ -28,6 +28,7 @@ export type Database = {
           unit_price: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
