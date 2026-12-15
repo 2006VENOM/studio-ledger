@@ -53,6 +53,7 @@ const PRODUCTS = [
   { name: "Ski Mask", price: 2000, code: "ONR-SM-03", image: skiMaskImage },
   { name: "Guy Top / T-Shirt", price: 5000, code: "ONR-TS-04", image: tshirtImage },
   { name: "Double-Sided Beanie", price: 2500, code: "ONR-DB-05", image: beanieImage },
+  { name: "Joggers", price: 7000, code: "ONR-JG-06", image: null },
 ] as const;
 
 const EXPENSE_CATEGORIES = ["Material Purchased", "Graphics Purchased", "Transportation"] as const;
@@ -168,7 +169,7 @@ function Dashboard() {
   const productPerformance = PRODUCTS.map((product) => ({
     ...product,
     units: sales
-      .filter((entry) => entry.description === product.name)
+      .filter((entry) => entry.description.replace(/^\[DEMO\]\s*/, "") === product.name)
       .reduce((sum, entry) => sum + entry.qty, 0),
   }));
   const maxUnits = Math.max(...productPerformance.map((product) => product.units), 1);
@@ -449,9 +450,9 @@ function Dashboard() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">Quick checkout</p>
                   <h2 className="font-display text-lg uppercase">Select an item</h2>
                 </div>
-                <span className="font-mono text-[10px] text-muted-foreground">05 ACTIVE ITEMS</span>
+                <span className="font-mono text-[10px] text-muted-foreground">06 ACTIVE ITEMS</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
                 {PRODUCTS.map((product, index) => (
                   <button
                     key={product.name}
@@ -461,10 +462,22 @@ function Dashboard() {
                     aria-pressed={selectedProduct === index}
                   >
                     <div className="relative aspect-square overflow-hidden bg-muted">
-                      <img src={product.image} alt={product.name} width={816} height={816} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                      {product.image ? (
+                        <img src={product.image} alt={product.name} width={816} height={816} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                      ) : (
+                        <div className="flex h-full flex-col items-center justify-center gap-2 text-primary">
+                          <PackageCheck className="h-9 w-9" />
+                          <span className="font-mono text-[9px] uppercase tracking-[0.18em]">Joggers / 06</span>
+                        </div>
+                      )}
                       <span className="absolute left-2 top-2 bg-background/85 px-1.5 py-1 font-mono text-[8px] text-muted-foreground">{product.code}</span>
                       {selectedProduct === index && <span className="absolute bottom-2 right-2 bg-primary p-1 text-primary-foreground"><PackageCheck className="h-3.5 w-3.5" /></span>}
                     </div>
+
+        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
+          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
+          <span className="ml-2">Fictional entries are marked [DEMO] and included in totals.</span>
+        </p>
                     <p className="mt-3 min-h-10 text-sm font-semibold leading-tight">{product.name}</p>
                     <p className="mt-1 font-mono text-xs text-primary">{naira(product.price)}</p>
                   </button>
