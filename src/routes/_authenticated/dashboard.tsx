@@ -435,6 +435,11 @@ function Dashboard() {
           <span className="inline-flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5" /> {new Date().toLocaleDateString("en-NG", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}</span>
         </div>
 
+        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
+          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
+          <span className="ml-2">Fictional entries are marked [DEMO] and included in totals.</span>
+        </p>
+
         <main className="mt-6 space-y-6">
           <section className="grid grid-cols-2 border border-border bg-card lg:grid-cols-4">
             <Metric icon={TrendingUp} code="001" label="Sales today" value={naira(todayRevenue)} accent />
@@ -474,10 +479,6 @@ function Dashboard() {
                       {selectedProduct === index && <span className="absolute bottom-2 right-2 bg-primary p-1 text-primary-foreground"><PackageCheck className="h-3.5 w-3.5" /></span>}
                     </div>
 
-        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
-          <span className="ml-2">Fictional entries are marked [DEMO] and included in totals.</span>
-        </p>
                     <p className="mt-3 min-h-10 text-sm font-semibold leading-tight">{product.name}</p>
                     <p className="mt-1 font-mono text-xs text-primary">{naira(product.price)}</p>
                   </button>
