@@ -435,11 +435,6 @@ function Dashboard() {
           <span className="inline-flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5" /> {new Date().toLocaleDateString("en-NG", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}</span>
         </div>
 
-        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
-          <span className="ml-2">Fictional entries are marked [DEMO] and included in totals.</span>
-        </p>
-
         <main className="mt-6 space-y-6">
           <section className="grid grid-cols-2 border border-border bg-card lg:grid-cols-4">
             <Metric icon={TrendingUp} code="001" label="Sales today" value={naira(todayRevenue)} accent />

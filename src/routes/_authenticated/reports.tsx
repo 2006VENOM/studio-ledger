@@ -87,11 +87,6 @@ function ReportsPage() {
           </div>
         </header>
 
-        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
-          <span className="ml-2">Fictional [DEMO] entries are included in these calculations.</span>
-        </p>
-
         <div className="mt-5 grid grid-cols-4 border border-border">
           {RANGES.map((r) => (
             <button key={r.label} type="button" onClick={() => setDays(r.days)}

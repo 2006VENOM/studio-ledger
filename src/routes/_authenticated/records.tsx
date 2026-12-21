@@ -116,11 +116,6 @@ function RecordsPage() {
           </div>
         </header>
 
-        <p role="status" className="mt-4 border border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-          <span className="font-mono font-bold uppercase text-primary">Prototype sample data</span>
-          <span className="ml-2">Fictional entries are marked [DEMO].</span>
-        </p>
-
         <section className="mt-5 grid gap-3 border border-border bg-card p-4 sm:grid-cols-4">
           <label className="block text-xs font-semibold uppercase text-muted-foreground">Category
             <select className="tech-input mt-1" value={category} onChange={(e) => setCategory(e.target.value)}>
