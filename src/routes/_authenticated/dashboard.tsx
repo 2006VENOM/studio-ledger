@@ -22,6 +22,7 @@ import beanieImage from "@/assets/beanie.jpg";
 import skullCapImage from "@/assets/skull-cap.jpg";
 import skiMaskImage from "@/assets/ski-mask.jpg";
 import tshirtImage from "@/assets/tshirt.jpg";
+import joggersImage from "@/assets/joggers.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -53,7 +54,7 @@ const PRODUCTS = [
   { name: "Ski Mask", price: 2000, code: "ONR-SM-03", image: skiMaskImage },
   { name: "Guy Top / T-Shirt", price: 5000, code: "ONR-TS-04", image: tshirtImage },
   { name: "Double-Sided Beanie", price: 2500, code: "ONR-DB-05", image: beanieImage },
-  { name: "Joggers", price: 8000, code: "ONR-JG-06", image: null },
+  { name: "Joggers", price: 8000, code: "ONR-JG-06", image: joggersImage },
 ] as const;
 
 const EXPENSE_CATEGORIES = ["Material Purchased", "Graphics Purchased", "Transportation"] as const;
